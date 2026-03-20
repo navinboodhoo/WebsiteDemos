@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>University Plumbing & Heating Ltd. — Website Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --slate-950: #020617;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-400: #94a3b8;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --orange-500: #f97316;
+    --orange-400: #fb923c;
+    --orange-300: #fdba74;
+    --orange-600: #ea580c;
+    --white: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--slate-950);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── DEMO BANNER ── */
+  .demo-banner {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 9999;
+    background: var(--orange-500);
+    color: white;
+    text-align: center;
+    padding: 9px 20px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .demo-banner span { opacity: 0.85; font-weight: 400; }
+  .demo-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: white;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 36px; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(2,6,23,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 0 40px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background 0.3s;
+  }
+  .nav-logo { display: flex; flex-direction: column; gap: 1px; }
+  .nav-logo-main {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 0.04em;
+    color: white;
+    text-transform: uppercase;
+  }
+  .nav-logo-sub {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--orange-400);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.65);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--orange-400); }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .nav-phone {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--orange-400);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-phone:hover { color: var(--orange-300); }
+  .btn-primary {
+    background: var(--orange-500);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange-600); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.25);
+    color: white;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--orange-400); color: var(--orange-400); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 108px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(249,115,22,0.07) 0%, transparent 60%),
+      linear-gradient(135deg, var(--slate-950) 0%, #0d1a2e 100%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 20%, black 80%, transparent 100%);
+  }
+  .hero-accent-line {
+    position: absolute;
+    top: 0; bottom: 0;
+    right: 38%;
+    width: 1px;
+    background: linear-gradient(to bottom, transparent, rgba(249,115,22,0.3), transparent);
+  }
+  .hero-content {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 40px;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+  }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--orange-400);
+    margin-bottom: 22px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 2px;
+    background: var(--orange-500);
+  }
+  .hero-h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 800;
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+  .hero-h1 em {
+    font-style: normal;
+    color: var(--orange-500);
+    display: block;
+  }
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    max-width: 520px;
+  }
+  .hero-sub strong { color: rgba(255,255,255,0.8); font-weight: 500; }
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-card-col { display: flex; flex-direction: column; gap: 16px; }
+  .stat-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 24px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--orange-500);
+  }
+  .stat-card:hover { border-color: rgba(249,115,22,0.3); }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 44px;
+    font-weight: 800;
+    color: var(--orange-400);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .stat-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+  .stat-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  /* ── TICKER ── */
+  .ticker-wrap {
+    background: var(--orange-500);
+    overflow: hidden;
+    height: 42px;
+    display: flex;
+    align-items: center;
+  }
+  .ticker-inner {
+    display: flex;
+    gap: 0;
+    animation: ticker 28s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: white;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .ticker-item::after {
+    content: '◆';
+    font-size: 7px;
+    opacity: 0.6;
+  }
+  @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── SECTORS ── */
+  .sectors {
+    background: var(--white);
+    color: var(--slate-900);
+    padding: 100px 40px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--orange-500);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--orange-500);
+  }
+  .section-h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--slate-900);
+    line-height: 0.95;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+  }
+  .section-h2 span { color: var(--orange-500); }
+  .section-sub {
+    font-size: 16px;
+    color: var(--slate-600);
+    max-width: 600px;
+    line-height: 1.7;
+    margin-bottom: 60px;
+    font-weight: 400;
+  }
+  .sector-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--slate-200);
+  }
+  .sector-card {
+    background: white;
+    padding: 36px 28px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: background 0.25s;
+  }
+  .sector-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--orange-500);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .sector-card:hover::after { transform: scaleX(1); }
+  .sector-card:hover { background: #fafafa; }
+  .sector-icon {
+    width: 48px; height: 48px;
+    background: #fff7ed;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 22px;
+  }
+  .sector-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--slate-900);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 10px;
+    line-height: 1.1;
+  }
+  .sector-desc {
+    font-size: 13px;
+    color: var(--slate-600);
+    line-height: 1.6;
+  }
+  .sector-arrow {
+    position: absolute;
+    bottom: 24px; right: 24px;
+    color: var(--orange-500);
+    font-size: 18px;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .sector-card:hover .sector-arrow { opacity: 1; transform: translateX(0); }
+
+  /* ── ABOUT STRIP ── */
+  .about-strip {
+    background: var(--slate-900);
+    padding: 100px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-strip-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 100% at 100% 50%, rgba(249,115,22,0.06) 0%, transparent 60%);
+  }
+  .about-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+  }
+  .about-quote {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    color: white;
+  }
+  .about-quote span { color: var(--orange-400); }
+  .about-content p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+    margin-bottom: 20px;
+    font-weight: 300;
+  }
+  .about-content strong { color: rgba(255,255,255,0.9); font-weight: 500; }
+  .ceo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 18px;
+    border-radius: 2px;
+    margin-top: 10px;
+  }
+  .ceo-avatar {
+    width: 40px; height: 40px;
+    background: var(--orange-500);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+  }
+  .ceo-name { font-size: 14px; font-weight: 600; color: white; }
+  .ceo-title { font-size: 11px; color: var(--orange-400); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 1px; }
+
+  /* ── LEED ── */
+  .leed-section {
+    background: white;
+    padding: 80px 40px;
+    color: var(--slate-900);
+  }
+  .leed-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .leed-badge-area {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .leed-badge {
+    background: #f0fdf4;
+    border: 2px solid #16a34a;
+    border-radius: 4px;
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .leed-icon {
+    width: 56px; height: 56px;
+    background: #16a34a;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .leed-title { font-family: 'Barlow Condensed', sans-serif; font-size: 20px; font-weight: 700; color: #14532d; text-transform: uppercase; letter-spacing: 0.04em; }
+  .leed-sub { font-size: 13px; color: #16a34a; margin-top: 3px; }
+
+  /* ── SERVICES ── */
+  .services-section {
+    background: var(--slate-950);
+    padding: 100px 40px;
+  }
+  .services-inner { max-width: 1200px; margin: 0 auto; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.06);
+    margin-top: 60px;
+  }
+  .service-card {
+    background: var(--slate-950);
+    padding: 40px 32px;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--orange-500), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover { background: rgba(249,115,22,0.04); }
+  .service-card:hover::before { opacity: 1; }
+  .service-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--orange-500);
+    letter-spacing: 0.12em;
+    margin-bottom: 16px;
+  }
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: white;
+    margin-bottom: 12px;
+  }
+  .service-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── EMERGENCY BAND ── */
+  .emergency-band {
+    background: var(--orange-500);
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .emergency-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      rgba(0,0,0,0.06) 20px,
+      rgba(0,0,0,0.06) 40px
+    );
+  }
+  .emergency-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+  .emergency-left h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: white;
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+  }
+  .emergency-left p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    margin-top: 10px;
+    font-weight: 400;
+  }
+  .emergency-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .emergency-phone {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 48px;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s;
+  }
+  .emergency-phone:hover { opacity: 0.85; }
+  .emergency-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .btn-white {
+    background: white;
+    color: var(--orange-600);
+    padding: 12px 28px;
+    border-radius: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    display: inline-block;
+    margin-top: 6px;
+  }
+  .btn-white:hover { opacity: 0.9; }
+
+  /* ── CONTACT / RFQ ── */
+  .contact-section {
+    background: var(--slate-900);
+    padding: 100px 40px;
+  }
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+  .contact-info p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.8;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+  .contact-detail {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 18px;
+    align-items: flex-start;
+  }
+  .contact-detail-icon {
+    width: 36px; height: 36px;
+    background: rgba(249,115,22,0.15);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .contact-detail-text strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 2px;
+  }
+  .contact-detail-text span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+  .rfq-form {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 36px;
+  }
+  .rfq-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: white;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .rfq-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .form-group label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.45);
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+    color: white;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.2); }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--orange-500); }
+  .form-group select { appearance: none; }
+  .form-group select option { background: var(--slate-800); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .btn-submit {
+    width: 100%;
+    background: var(--orange-500);
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 2px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 6px;
+  }
+  .btn-submit:hover { background: var(--orange-600); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--slate-950);
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 60px 40px 30px;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 50px;
+  }
+  .footer-brand-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: white;
+    margin-bottom: 4px;
+  }
+  .footer-brand-tag {
+    font-size: 11px;
+    color: var(--orange-400);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .footer-brand-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.7;
+    max-width: 280px;
+    font-weight: 300;
+  }
+  .footer-col-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 16px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a {
+    text-decoration: none;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--orange-400); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.25);
+  }
+  .footer-badges {
+    display: flex;
+    gap: 10px;
+  }
+  .footer-badge {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+  }
+  .badge-leed { background: rgba(22,163,74,0.15); color: #4ade80; }
+    .badge-ai { background: rgba(249,115,22,0.15); color: var(--orange-400); }
+
+  /* ── FLOATING BUTTON ── */
+  .float-cta {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .float-tooltip {
+    background: var(--slate-900);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 2px;
+    border: 1px solid rgba(255,255,255,0.1);
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(8px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+  .float-cta:hover .float-tooltip { opacity: 1; transform: translateX(0); }
+  .float-btn-circle {
+    width: 60px; height: 60px;
+    background: var(--orange-500);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(249,115,22,0.5);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: float-bob 3s ease-in-out infinite;
+  }
+  .float-btn-circle:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(249,115,22,0.7); }
+  @keyframes float-bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+
+  /* ── REVEAL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── SECTIONS WRAPPER ── */
+  .section-wrap { max-width: 1200px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<!-- DEMO BANNER -->
+<div class="demo-banner">
+  <div class="demo-dot"></div>
+  ⚡ DEMO PREVIEW — University Plumbing & Heating Ltd. — Proposed Website Redesign by FortuneForge WebElevate™
+  <span>| Not the live site — for proposal review only</span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="nav-logo-main">University Plumbing &amp; Heating</span>
+    <span class="nav-logo-sub">Mechanical Contractors Since 1954</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#sectors">Sectors</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#leed">LEED</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:4166306010" class="nav-phone">416.630.6010</a>
+    <a href="#contact" class="btn-primary">Request Quote</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-accent-line"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-eyebrow reveal">Canada's Premier Mechanical Contractor Since 1954</div>
+      <h1 class="hero-h1 reveal" style="transition-delay:0.1s">
+        Built on<br/>
+        70 Years of
+        <em>Mechanical<br/>Excellence</em>
+      </h1>
+      <p class="hero-sub reveal" style="transition-delay:0.2s">
+        From <strong>single-family service calls</strong> to <strong>Canada's largest high-rise developments</strong> — University Plumbing &amp; Heating delivers precision mechanical contracting across every sector, on time, every time.
+      </p>
+      <div class="hero-btns reveal" style="transition-delay:0.3s">
+        <a href="#contact" class="btn-primary">Request a Quote →</a>
+        <a href="#sectors" class="btn-outline">View Our Sectors</a>
+      </div>
+    </div>
+    <div class="hero-card-col">
+      <div class="stat-card reveal" style="transition-delay:0.15s">
+        <div class="stat-num">70+</div>
+        <div class="stat-label">Years in Operation</div>
+        <div class="stat-desc">Founded 1954 by Joe Zentil. One of Canada's longest-running mechanical contractors.</div>
+      </div>
+      <div class="stat-card reveal" style="transition-delay:0.25s">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Emergency Service</div>
+        <div class="stat-desc">Around-the-clock plumbing &amp; heating response for all contract and service clients.</div>
+      </div>
+      <div class="stat-card reveal" style="transition-delay:0.35s">
+        <div class="stat-num">LEED</div>
+        <div class="stat-label">Certified Projects</div>
+        <div class="stat-desc">Expert mechanical systems for all levels of LEED green building certification.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">High-Rise Residential</span>
+    <span class="ticker-item">Commercial</span>
+    <span class="ticker-item">Institutional</span>
+    <span class="ticker-item">Industrial</span>
+    <span class="ticker-item">LEED Projects</span>
+    <span class="ticker-item">Emergency Service</span>
+    <span class="ticker-item">Mechanical Engineering</span>
+    <span class="ticker-item">Estimating &amp; Design</span>
+    <span class="ticker-item">Toronto, Ontario</span>
+    <span class="ticker-item">Founded 1954</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item">High-Rise Residential</span>
+    <span class="ticker-item">Commercial</span>
+    <span class="ticker-item">Institutional</span>
+    <span class="ticker-item">Industrial</span>
+    <span class="ticker-item">LEED Projects</span>
+    <span class="ticker-item">Emergency Service</span>
+    <span class="ticker-item">Mechanical Engineering</span>
+    <span class="ticker-item">Estimating &amp; Design</span>
+    <span class="ticker-item">Toronto, Ontario</span>
+    <span class="ticker-item">Founded 1954</span>
+  </div>
+</div>
+
+<!-- SECTORS -->
+<section class="sectors" id="sectors">
+  <div class="section-wrap">
+    <div class="section-label reveal">Sectors We Serve</div>
+    <h2 class="section-h2 reveal" style="transition-delay:0.1s">Complete <span>Mechanical</span><br/>Across Every Sector</h2>
+    <p class="section-sub reveal" style="transition-delay:0.15s">From luxury high-rise condominiums to LEED-certified institutional buildings — our team brings 70 years of expertise to every mechanical system we design, install, and service.</p>
+  </div>
+  <div class="section-wrap">
+    <div class="sector-grid">
+      <div class="sector-card reveal">
+        <div class="sector-icon">🏢</div>
+        <div class="sector-name">High-Rise Residential</div>
+        <p class="sector-desc">Full-scope mechanical systems for luxury condominiums and mixed-use high-rise developments with Canada's top developers.</p>
+        <span class="sector-arrow">→</span>
+      </div>
+      <div class="sector-card reveal" style="transition-delay:0.1s">
+        <div class="sector-icon">🏫</div>
+        <div class="sector-name">Institutional</div>
+        <p class="sector-desc">Hospitals, universities, government facilities, and public infrastructure — meeting the highest standards for safety and compliance.</p>
+        <span class="sector-arrow">→</span>
+      </div>
+      <div class="sector-card reveal" style="transition-delay:0.15s">
+        <div class="sector-icon">🏬</div>
+        <div class="sector-name">Commercial</div>
+        <p class="sector-desc">Office towers, retail centres, and mixed-use commercial developments — precision plumbing and HVAC from ground up.</p>
+        <span class="sector-arrow">→</span>
+      </div>
+      <div class="sector-card reveal" style="transition-delay:0.2s">
+        <div class="sector-icon">🏭</div>
+        <div class="sector-name">Industrial</div>
+        <p class="sector-desc">Complex process piping, mechanical rooms, and industrial heating systems built to withstand demanding environments.</p>
+        <span class="sector-arrow">→</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT STRIP -->
+<section class="about-strip" id="about">
+  <div class="about-strip-bg"></div>
+  <div class="about-inner">
+    <div>
+      <div class="section-label reveal" style="color:var(--orange-400)">Our Story</div>
+      <div class="about-quote reveal" style="transition-delay:0.1s">
+        One Plumber.<br/>One Truck.<br/><span>70 Years Later:</span><br/>One of Canada's<br/>Largest.
+      </div>
+    </div>
+    <div class="about-content reveal" style="transition-delay:0.15s">
+      <p>Founded in <strong>1954 by Joe Zentil</strong> as a single plumber working out of his truck, University Plumbing &amp; Heating has grown into one of the most respected mechanical contracting firms in Canada.</p>
+      <p>Incorporated in 1995 and led by <strong>President &amp; CEO Mario Fattore</strong> — who has been with the company for over 50 years — we've built our reputation on direct leadership involvement in every project, from design inception to final commissioning.</p>
+      <p>Our management team brings individual expertise in <strong>estimating, mechanical engineering, job supervision, accounting, and plumbing service</strong> — the complete spectrum of what a world-class mechanical contractor delivers.</p>
+      <div class="ceo-chip">
+        <div class="ceo-avatar">MF</div>
+        <div>
+          <div class="ceo-name">Mario Fattore</div>
+          <div class="ceo-title">President &amp; CEO · 50+ Years with University Plumbing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEED -->
+<section class="leed-section" id="leed">
+  <div class="leed-inner">
+    <div>
+      <div class="section-label reveal">Sustainability</div>
+      <h2 class="section-h2 reveal" style="color:var(--slate-900);transition-delay:0.1s">LEED <span>Mechanical</span><br/>Expertise</h2>
+      <p class="section-sub reveal" style="transition-delay:0.15s">We are experienced in mechanical systems for all LEED certification levels — helping developers meet green building standards without compromising schedule or budget.</p>
+      <a href="#contact" class="btn-primary reveal" style="transition-delay:0.2s">Discuss Your LEED Project</a>
+    </div>
+    <div class="leed-badge-area reveal" style="transition-delay:0.1s">
+      <div class="leed-badge">
+        <div class="leed-icon">🌿</div>
+        <div>
+          <div class="leed-title">LEED Certified</div>
+          <div class="leed-sub">New Construction &amp; Major Renovation</div>
+        </div>
+      </div>
+      <div class="leed-badge">
+        <div class="leed-icon">⚡</div>
+        <div>
+          <div class="leed-title">Energy Efficiency</div>
+          <div class="leed-sub">High-performance mechanical systems</div>
+        </div>
+      </div>
+      <div class="leed-badge">
+        <div class="leed-icon">🔧</div>
+        <div>
+          <div class="leed-title">Value Engineering</div>
+          <div class="leed-sub">Written estimates, no surprises, LEED-compliant</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="services-inner">
+    <div class="section-label reveal">What We Deliver</div>
+    <h2 class="section-h2 reveal" style="color:white;transition-delay:0.1s">Every Phase.<br/><span>One Team.</span></h2>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-num">01</div>
+        <div class="service-name">Estimating &amp; Design</div>
+        <p class="service-desc">Computerized estimating with written quotes in advance. Value engineering to identify savings without compromising quality.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.08s">
+        <div class="service-num">02</div>
+        <div class="service-name">Mechanical Engineering</div>
+        <p class="service-desc">Complete mechanical system design and engineering. Stamped drawings, code compliance, and constructability review.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.12s">
+        <div class="service-num">03</div>
+        <div class="service-name">Project Installation</div>
+        <p class="service-desc">Supervised installation by licensed journeymen. Stringent quality control from rough-in through commissioning.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.16s">
+        <div class="service-num">04</div>
+        <div class="service-name">Service &amp; Repair</div>
+        <p class="service-desc">24/7 emergency and scheduled plumbing &amp; heating service for all building types. Warranty work and preventive maintenance.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <div class="service-num">05</div>
+        <div class="service-name">Purchasing &amp; Expediting</div>
+        <p class="service-desc">In-house purchasing expertise. Vendor relationships that keep your project on schedule and on budget.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.24s">
+        <div class="service-num">06</div>
+        <div class="service-name">Project Accounting</div>
+        <p class="service-desc">Computer-oriented accounting systems providing full financial transparency throughout your project lifecycle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY BAND -->
+<div class="emergency-band">
+  <div class="emergency-inner">
+    <div class="emergency-left">
+      <h2>Emergency?<br/>We Answer<br/>24/7.</h2>
+      <p>Plumbing &amp; heating emergencies don't wait. Neither do we.</p>
+    </div>
+    <div class="emergency-right">
+      <a href="tel:4166306010" class="emergency-phone">416.630.6010</a>
+      <span class="emergency-tag">Toll-Free: 1.866.877.9195</span>
+      <a href="tel:4166306010" class="btn-white">Call Now →</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT / RFQ -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div>
+      <div class="section-label reveal">Get In Touch</div>
+      <h2 class="section-h2 reveal" style="color:white;transition-delay:0.1s">Request a <span>Quote</span><br/>or Consultation</h2>
+      <p class="contact-info reveal" style="transition-delay:0.15s;font-size:15px;color:rgba(255,255,255,0.5);line-height:1.8;margin-bottom:36px;font-weight:300;">Whether you're a developer, general contractor, or building owner — our team provides written estimates in advance, with no surprises. Let us show you how University Plumbing &amp; Heating delivers.</p>
+      <div class="contact-detail reveal" style="transition-delay:0.2s">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <strong>Office Location</strong>
+          <span>3655 Keele Street, Toronto, ON M3J 1M8</span>
+        </div>
+      </div>
+      <div class="contact-detail reveal" style="transition-delay:0.25s">
+        <div class="contact-detail-icon">📞</div>
+        <div class="contact-detail-text">
+          <strong>Main Office</strong>
+          <span>416.630.6010 · Fax: 416.635.9274</span>
+        </div>
+      </div>
+      <div class="contact-detail reveal" style="transition-delay:0.28s">
+        <div class="contact-detail-icon">🌎</div>
+        <div class="contact-detail-text">
+          <strong>Toll-Free</strong>
+          <span>1.866.877.9195</span>
+        </div>
+      </div>
+      <div class="contact-detail reveal" style="transition-delay:0.3s">
+        <div class="contact-detail-icon">⏰</div>
+        <div class="contact-detail-text">
+          <strong>Emergency Service</strong>
+          <span>24 hours a day, 7 days a week</span>
+        </div>
+      </div>
+    </div>
+    <div class="rfq-form reveal" style="transition-delay:0.1s">
+      <div class="rfq-title">Request a Quote</div>
+      <div class="rfq-sub">We provide written estimates in advance. No surprises, no hidden costs.</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Mario"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Fattore"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Company / Organization</label>
+        <input type="text" placeholder="Your Company Ltd."/>
+      </div>
+      <div class="form-group">
+        <label>Project Type</label>
+        <select>
+          <option value="">— Select Sector —</option>
+          <option>High-Rise Residential</option>
+          <option>Commercial</option>
+          <option>Institutional</option>
+          <option>Industrial</option>
+          <option>LEED Project</option>
+          <option>Service &amp; Repair</option>
+          <option>Emergency Service</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Project Details</label>
+        <textarea placeholder="Briefly describe your project scope, location, and timeline..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="416.000.0000"/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@company.com"/>
+        </div>
+      </div>
+      <button class="btn-submit" onclick="alert('This is a demo form — not connected. Your actual site will route submissions directly to your team.')">Submit Request →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">University Plumbing &amp; Heating Ltd.</div>
+        <div class="footer-brand-tag">Mechanical Contractors Since 1954</div>
+        <p class="footer-brand-desc">One of Canada's largest mechanical contracting firms — delivering excellence across High-Rise, Commercial, Institutional, Industrial, and LEED sectors since 1954.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#sectors">Our Sectors</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#leed">LEED Projects</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Estimating &amp; Design</a></li>
+          <li><a href="#">Mechanical Eng.</a></li>
+          <li><a href="#">Service &amp; Repair</a></li>
+          <li><a href="#">Emergency 24/7</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:4166306010">416.630.6010</a></li>
+          <li><a href="tel:18668779195">1.866.877.9195</a></li>
+          <li><a href="#">3655 Keele St</a></li>
+          <li><a href="#">Toronto, ON M3J 1M8</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 University Plumbing &amp; Heating Ltd. All rights reserved. · <em style="color:rgba(255,255,255,0.15)">Demo site by FortuneForge WebElevate™</em></span>
+      <div class="footer-badges">
+        <span class="footer-badge badge-leed">LEED Certified</span>
+        <span class="footer-badge badge-ai">AI Receptionist Ready</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING CALL BUTTON -->
+<div class="float-cta">
+  <div class="float-tooltip">📞 Call AI Receptionist Now</div>
+  <a href="tel:4166306010" class="float-btn-circle" aria-label="Call University Plumbing & Heating">📞</a>
+</div>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Trigger hero reveals immediately
+  setTimeout(() => {
+    document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('visible'));
+  }, 100);
+</script>
+</body>
+</html>
